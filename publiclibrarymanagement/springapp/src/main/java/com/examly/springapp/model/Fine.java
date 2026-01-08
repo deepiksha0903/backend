@@ -1,42 +1,54 @@
 package com.examly.springapp.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
-
+import jakarta.persistence.*;
+import java.math.BigDecimal;
 
 @Entity
-
 public class Fine {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long fineId;
-  
-    private double amount;
+    private Long fineId;
+
+    private BigDecimal amount;
+
+    private Boolean paid;
+
     @OneToOne
+    @JoinColumn(name = "borrow_id")
     private Borrow borrow;
 
-    public Fine(){
 
-    }
-    public long getId(){
+
+    public Long getFineId() {
         return fineId;
     }
-    public void setId(long fineId){
-        this.fineId=fineId;
+
+    public void setFineId(Long fineId) {
+        this.fineId = fineId;
     }
-    public double getAmount(){
+
+    public BigDecimal getAmount() {
         return amount;
     }
-    public void setAmount(double amount){
-        this.amount=amount;
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
     }
-    public Borrow getBorrow(){
+
+    public Boolean getPaid() {
+        return paid;
+    }
+
+    public void setPaid(Boolean paid) {
+        this.paid = paid;
+    }
+
+    public Borrow getBorrow() {
         return borrow;
     }
-    public void setBorrow(Borrow borrow){
-        this.borrow=borrow;
+
+    public void setBorrow(Borrow borrow) {
+        this.borrow = borrow;
     }
 }

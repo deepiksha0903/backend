@@ -1,4 +1,20 @@
 -------------------------------------------------------------------------------
 Test set: com.examly.springapp.SpringappApplicationTests
 -------------------------------------------------------------------------------
-Tests run: 80, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.725 s - in com.examly.springapp.SpringappApplicationTests
+Tests run: 80, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 13.156 s <<< FAILURE! - in com.examly.springapp.SpringappApplicationTests
+com.examly.springapp.SpringappApplicationTests.Day10_testGetAllBooks  Time elapsed: 0.035 s  <<< FAILURE!
+java.lang.AssertionError: JSON path "$[0].title" expected:<Clean Code> but was:<java>
+	at com.examly.springapp.SpringappApplicationTests.Day10_testGetAllBooks(SpringappApplicationTests.java:889)
+
+com.examly.springapp.SpringappApplicationTests.Day10_testGetBookById  Time elapsed: 0.03 s  <<< FAILURE!
+java.lang.AssertionError: JSON path "$.title" expected:<Clean Code> but was:<java>
+	at com.examly.springapp.SpringappApplicationTests.Day10_testGetBookById(SpringappApplicationTests.java:901)
+
+com.examly.springapp.SpringappApplicationTests.Day14_test_configuartion_Directory_Exists  Time elapsed: 0.009 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at com.examly.springapp.SpringappApplicationTests.Day14_test_configuartion_Directory_Exists(SpringappApplicationTests.java:1071)
+
+com.examly.springapp.SpringappApplicationTests.Day15_testAOPLogFileExists  Time elapsed: 0.006 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at com.examly.springapp.SpringappApplicationTests.Day15_testAOPLogFileExists(SpringappApplicationTests.java:1078)
+

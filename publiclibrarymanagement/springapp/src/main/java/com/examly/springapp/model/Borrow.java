@@ -1,64 +1,66 @@
 package com.examly.springapp.model;
 
-import java.util.Date;
-
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
+import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
-
 public class Borrow {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long borrowId;
-    
+    private Long borrowId;
+
+    private LocalDate borrowDate;
+
+    private LocalDate returnDate;
+
     @ManyToOne
+    @JoinColumn(name = "book_id")
     private Book book;
-    
+
     @ManyToOne
+    @JoinColumn(name = "member_id")
     private Member member;
-    @Temporal(TemporalType.DATE)
-    private Date borrowDate;
-    @Temporal(TemporalType.DATE)
-    private Date returnDate;
 
-    public Borrow(){
+    
 
-    }
-    public long getId(){
+    public Long getBorrowId() {
         return borrowId;
     }
-    public void setId(long borrowId){
-        this.borrowId=borrowId;
+
+    public void setBorrowId(Long borrowId) {
+        this.borrowId = borrowId;
     }
-    public Book getBook(){
-        return book;
-    }
-    public void setBook(Book book){
-        this.book=book;
-    }
-    public Member getMember(){
-        return member;
-    }
-    public void setMember(Member member){
-        this.member=member;
-    }
-    public Date getBorrowDate(){
+
+    public LocalDate getBorrowDate() {
         return borrowDate;
     }
-    public void setBorrowDate(Date borrowDate){
-        this.borrowDate=borrowDate;
+
+    public void setBorrowDate(LocalDate borrowDate) {
+        this.borrowDate = borrowDate;
     }
-    public Date getReturnDate(){
+
+    public LocalDate getReturnDate() {
         return returnDate;
     }
-    public void setReturnDate(Date returnDate){
-        this.returnDate=returnDate;
+
+    public void setReturnDate(LocalDate returnDate) {
+        this.returnDate = returnDate;
+    }
+
+    public Book getBook() {
+        return book;
+    }
+
+    public void setBook(Book book) {
+        this.book = book;
+    }
+
+    public Member getMember() {
+        return member;
+    }
+
+    public void setMember(Member member) {
+        this.member = member;
     }
 }

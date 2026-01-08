@@ -1,0 +1,4 @@
+# Created at 2026-01-08T18:18:10.296
+Boot Manifest-JAR contains absolute paths in classpath 'D:\backend\publiclibrarymanagement\springapp\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+

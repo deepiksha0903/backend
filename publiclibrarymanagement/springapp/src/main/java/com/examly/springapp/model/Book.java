@@ -1,16 +1,25 @@
 package com.examly.springapp.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Book {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="book_id")
     private Long bookId;
-
+    @Column(nullable=false)
     private String title;
+    @Column(nullable=false)
     private String author;
+    @Column(nullable=false)
     private boolean available;
 
     @ManyToOne

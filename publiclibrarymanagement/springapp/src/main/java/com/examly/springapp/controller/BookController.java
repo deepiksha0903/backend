@@ -38,6 +38,13 @@ public class BookController {
         return new ResponseEntity<>(bookService.updateBook(id, book), HttpStatus.OK);
     }
 
+    
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteBook(@PathVariable Long id) {
+        bookService.deleteBook(id);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
     @GetMapping("/category/{categoryName}")
     public ResponseEntity<List<Book>> getBooksByCategory(
             @PathVariable String categoryName) {
